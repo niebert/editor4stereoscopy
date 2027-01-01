@@ -2,6 +2,8 @@
         return document.getElementById(pID);
       }
 
+      // MORE Event Handlers:  lib4stereoscopy.js
+
       function renderStereocopyImage() {
 		      console.log("Render Stereoscopy Image");
           alert("add_event_listener.js:7 - Render Stereoscopy Image");

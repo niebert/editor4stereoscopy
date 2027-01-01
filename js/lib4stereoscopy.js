@@ -183,28 +183,35 @@
 
       function changeOutputFormat(imagetype) {
         imagetype = imagetype || "anaglyph";
+        //alert(imagetype);
+        hide4id("buttons4positioning");
+        //show4id("preview4cropstereo");
         if (stereoscopy4js) {
-          var s4js = stereoscopy4js;
+          stereoscopy4js.createImages(imagetype);
+        } else {
           switch (imagetype) {
           case "anaglyph":
-            show4id("button4align");
-            show4id("preview4align");
-            hide4id("preview4cropstereo");
+            //show4id("button4align");
             show4id("bFullscreenAnaglyph");
             show4id("bSaveAnaglyph");
             hide4id("button4cropstereo");
             hide4id("bFullscreenStereoscopy");
             hide4id("bSaveStereoscopy");
+
+            hide4id("button4cropstereo");
+            hide4id("preview4stereoscopy");
+            show4id("preview4anaglyph");
           break;
           case "stereoscopy":
-            show4id("button4align");
-            show4id("preview4align");
             hide4id("preview4cropstereo");
             hide4id("bFullscreenAnaglyph");
             hide4id("bSaveAnaglyph");
             show4id("button4cropstereo");
             show4id("bFullscreenStereoscopy");
             show4id("bSaveStereoscopy");
+
+            show4id("preview4stereoscopy");
+            hide4id("preview4anaglyph");
           break;
           default:
             show4id("button4align");
@@ -215,10 +222,13 @@
             show4id("button4cropstereo");
             show4id("bFullscreenStereoscopy");
             show4id("bSaveStereoscopy");
+
+            hide4id("preview4cropstereo");
+            show4id("preview4stereoscopy");
+            show4id("preview4anaglyph");
+
           }
         }
-        hide4id("preview4stereoscopy");
-        hide4id("preview4anaglyph");
       }
 
       function showFullscreen(imagetype) {
@@ -388,6 +398,8 @@
 
       function createImages() {
         var s4o = getOutputSelector();
+        hide4id("preview4align");
+        hideid("buttons4positioning");
         show4id("exportButtons");
         if (stereoscopy4js) {
             switch (s4o) {
