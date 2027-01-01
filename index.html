@@ -43,7 +43,8 @@
   </head>
   <body>
       <h2>Stereoscopy WebApp</h2>
-    This is a WebApp created for the Wikiversity Learning Resources for <a href="https://en.wikiversity.org/wiki/Anaglyph_3D" target="_blank">Anaglyph 3D</a> and <a href="https://en.wikiversity.org/wiki/Stereoscopy" target="_blank">Stereoscopy</a> 
+      This is a WebApp created for the Wikiversity Learning Resources for <a href="https://en.wikiversity.org/wiki/Anaglyph_3D" target="_blank">Anaglyph 3D</a> and <a href="https://en.wikiversity.org/wiki/Stereoscopy" target="_blank">Stereoscopy</a>
+
       <center>
         <table id="table4preview" width="90%">
           <tr>
@@ -126,14 +127,10 @@
               </button>
            </td>
            <td>
-             <select id="selector4output" onchange="changeOutputFormat(this.value)">
-               <option value="anaglyph" selected>Anaglyph 3D</option>
-               <option value="stereoscopy">Stereoscopy</option>
-               <option value="all">Anaglyph + Stereoscopy</option>
-             </select>
-              </td>
+             Align overlapping transparent images by click on <b>Aligment Image</b>.
+            </td>
             <td>
-              <button id="button4cropstereo" class="btn4menu" onclick="startCropingImage();return false" style="display:Xnone">
+              <button id="button4cropstereo" class="btn4menu" onclick="startCropingImage();return false" style="display:none">
                 <img src="img/icons-svg/i4m-shift-frame-white.svg" width=14 height=14>
                   Stereo Crop Select
               </button>
@@ -143,8 +140,9 @@
       </span>
       </center>
 
-      <center id="buttons4positioning" style="display:none">
-        <table>
+      <center id="outputarea" style="display:block">
+      <div id="buttons4positioning" style="display:none">
+          <table>
         <tr>
           <td align="center" colspan=5>
             <!-- <input type="button" id="" value="Translate" onclick="showTranslateButtons()"> -->
@@ -185,15 +183,13 @@
           </td>
         </tr>
         <tr>
-            <td id="glasses4left" style=""> </ld>
-            <td></td>
-            <td>
-            </td>
-            <td></td>
-            <td id="glasses4right" colo> </ld>
+            <td id="glasses4left" style=""> </td>
+            <td> </td>
+            <td> </td>
+            <td> </td>
+            <td id="glasses4right" style=""> </td>
           </tr>
         </table>
-
         <table>
           <tr>
             <td>
@@ -295,8 +291,22 @@
             </td>
           </tr>
         </table>
+        <center>
+          <h3>
+            Align Images
+          </h3>
+        </center>
+     </div>
+     <div id="buttons4output" style="">
         <table id="exportButtons" style="display:none">
           <tr>
+            <td>
+              <select id="selector4output" onchange="changeOutputFormat(this.value)">
+                <option value="anaglyph" selected>Anaglyph 3D</option>
+                <option value="stereoscopy">Stereoscopy</option>
+                <option value="all">Anaglyph + Stereoscopy</option>
+              </select>
+            </td>
             <td>
               <button type="button" id="bFullscreenStereoscopy" onclick="showFullscreen('stereoscopy')">
                 <img src="img/icons-svg/eye-black.svg" alt="Show Anaglyph Image in Fullscreen">
@@ -347,6 +357,7 @@
           </tr>
 
         </table>
+      </div> <!-- DIV id=buttons4output -->
         <div id="slider4stereoscopy">
 
         </div>
@@ -358,8 +369,14 @@
           </div>
         </div>
     </center>
-
-    <Xlink href="css/stereoscopy4wiki.css" rel="stylesheet">
+    <div align="center" style="font-size: 80%">
+      <a href="https://en.wikiversity.org/wiki/Stereoscopy" target="_blank">Wikiversity: Stereoscopy</a> - <a href="https://en.wikiversity.org/wiki/Anaglyph" target="_blank">Wikiversity: Anaglyph Images</a><br>
+      <a href="https://www.github.com/niebert/editor4stereoscopy" target="_blank">GitHub-Repo - Version: <div id4marker="version" style="display: inline-block">3.0.27</div> </a>
+       - Engelbert Niehaus - Date: <div id4marker="datetime" style="display: inline-block">2025/10/20 7:59:26</div>
+          <a href="https://github.com/niebert/editor4stereoscopy/archive/master.zip" target="_blank">Download GitHub (V<div id4marker="version" style="display: inline-block">3.0.27</div>)</a><br/>
+        Images are used e.g. in <a href="https://github.com/niebert/stereoscopy4browser" target="_blank">Stereoscopy for Browser with VR-Headset - GitHub</a>
+    </div>
+    <!-- <link href="css/stereoscopy4wiki.css" rel="stylesheet"> -->
     <script src="js/save4blob.js"></script>
     <script src="js/jquery-3.6.0.js"></script>
     <script src="js/stereoscopy4wiki.js"></script>
