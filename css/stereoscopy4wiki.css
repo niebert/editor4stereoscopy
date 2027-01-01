@@ -1,0 +1,28 @@
+/* CSS File Definitions */
+.vertical-slider {
+  position: relative;
+  -webkit-transform: rotate(90deg);
+  top: 100px;
+}
+[data-stereoscopy-player] {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	& [data-stereo-eye]{
+		position: relative;
+
+		/* just in case it's in page styles */
+		max-width: none;
+		height: auto;
+
+		/* force gpu rendering */
+		backface-visibility: hidden;
+		will-change: transform;
+	}
+	& [data-stereo-eye="right"]{
+		/* overlay onto left image */
+		position: absolute;
+		top: 0;
+		opacity: 0.5;
+	}
+}
